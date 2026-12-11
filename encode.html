@@ -80,7 +80,8 @@
 
     function convertUrl() {
       // Replaces both literal spaces and case-insensitive %20 with +
-      outputBox.value = inputBox.value.replace(/(%20|%2B| )/gi, '+');
+      //outputBox.value = inputBox.value.replace(/(%20|%2B| )/gi, '+');
+       outputBox.value = decodeURIComponent(inputBox.value).replace(/\s+/g, '+');
     }
 
     inputBox.addEventListener('input', convertUrl);
